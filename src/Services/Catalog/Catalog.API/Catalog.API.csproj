@@ -5,6 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
+    <Folder Include="Data\" />
     <Folder Include="Exceptions\" />
     <Folder Include="Models\" />
     <Folder Include="Products\DeleteProduct\" />
@@ -12,6 +13,8 @@
     <Folder Include="Products\UpdateProduct\" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="AspNetCore.HealthChecks.NpgSql" Version="9.0.0" />
+    <PackageReference Include="AspNetCore.HealthChecks.UI.Client" Version="9.0.0" />
     <PackageReference Include="Marten" Version="8.21.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.2" />
     <PackageReference Include="Carter" Version="10.0.0" />

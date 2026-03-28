@@ -1,10 +1,17 @@
+using Marten.Pagination;
+
 namespace Catalog.API.Products.GetProducts;
 
-public record GetProductsQuery() : IQuery<GetProductsResult>;
+public record GetProductsQuery(int PageNumber = 1, int PageSize = 10) : IQuery<GetProductsResult>;
 
-public record GetProductsResult(IEnumerable<Product> Products);
+public record GetProductsResult(
+    int PageNumber,
+    long Total,
+    long Count,
+    IEnumerable<Product> Products
+);
 
-internal class GetProductsHandler(IDocumentSession session, ILogger<GetProductsHandler> logger)
+internal class GetProductsHandler(IDocumentSession session)
     : IQueryHandler<GetProductsQuery, GetProductsResult>
 {
     public async Task<GetProductsResult> Handle(
@@ -12,9 +19,10 @@ internal class GetProductsHandler(IDocumentSession session, ILogger<GetProductsH
         CancellationToken cancellationToken
     )
     {
-        logger.LogInformation("GetProductsHandler.Handle called with {@Query}", query);
-        var products = await session.Query<Product>().ToListAsync(token: cancellationToken);
+        var products = await session
+            .Query<Product>()
+            .ToPagedListAsync(query.PageNumber, query.PageSize, cancellationToken);
 
-        return new(products);
+        return new(query.PageNumber, products.TotalItemCount, products.Count, products);
     }
 }

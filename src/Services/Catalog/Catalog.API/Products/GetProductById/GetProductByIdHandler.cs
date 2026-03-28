@@ -14,7 +14,7 @@ public class GetProductByIdHandler(IDocumentSession session)
     {
         var product =
             await session.LoadAsync<Product>(query.Id, cancellationToken)
-            ?? throw new ProductNotFoundException();
+            ?? throw new ProductNotFoundException(query.Id);
 
         return new(product);
     }
