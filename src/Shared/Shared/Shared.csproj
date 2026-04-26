@@ -10,6 +10,7 @@
     <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
     <PackageReference Include="Mapster" Version="10.0.0-pre01" />
     <PackageReference Include="MediatR" Version="14.0.0" />
+    <PackageReference Include="Scrutor" Version="7.0.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.2" />
     <PackageReference Include="Scalar.AspNetCore" Version="2.12.36" />
   </ItemGroup>
@@ -19,6 +20,7 @@
     <Folder Include="CQRS\" />
     <Folder Include="Exceptions\" />
     <Folder Include="Exceptions\Handler\" />
+    <Folder Include="Extensions\" />
   </ItemGroup>
   
 </Project>
